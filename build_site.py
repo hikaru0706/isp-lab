@@ -133,6 +133,9 @@ HTML_TEMPLATE = r'''<!doctype html>
 <title>カメラ ISP パイプライン ＆ ホワイトバランス実験室｜RAW から sRGB まで触って理解する</title>
 <meta name="description" content="センサー線形 RAW から飽和クリップ・AWB（Gray-World / White-Patch / Shades-of-Gray）・3×3 CCM・非線形トーンカーブ・sRGB ガンマまでを 1 ステップずつ ON/OFF できるブラウザ完結 ISP 実験室。単色背景での AWB 誤爆や線形逆変換の不可逆性をリアルタイム数値と RGB ヒストグラムで検証。">
 <link rel="canonical" href="https://researchnote.org/isp-lab/">
+<link rel="alternate" hreflang="ja" href="https://researchnote.org/isp-lab/">
+<link rel="alternate" hreflang="en" href="https://researchnote.org/isp-lab/en/">
+<link rel="alternate" hreflang="x-default" href="https://researchnote.org/isp-lab/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Research Note">
 <meta property="og:title" content="カメラ ISP パイプライン ＆ ホワイトバランス実験室｜RAW から sRGB まで触って理解する">
@@ -240,6 +243,7 @@ summary{font-weight:700;cursor:pointer}
       <a class="btn" href="#math">6 ステージの数式</a>
       <a class="btn" href="#irreversible">線形補正で戻せない証明</a>
       <a class="btn" href="https://researchnote.org/wb-fool-dl/">関連：Afifi &amp; Brown (ICCV 2019) 解説 →</a>
+      <a class="btn" href="en/">English Version →</a>
     </div>
   </div>
 </header>
@@ -969,7 +973,9 @@ def main():
     make_og_image(PUB / 'og.png')
     html_out = HTML_TEMPLATE.replace('__TECH_LD__', TECH_LD).replace('__FAQ_LD__', FAQ_LD)
     (PUB / 'index.html').write_text(html_out, encoding='utf-8')
-    print(f'Built isp-lab: {PUB / "index.html"} ({len(html_out)} bytes) + og.png')
+    import en_page
+    en_out = en_page.build_en(PUB, html_out)
+    print(f'Built isp-lab: {PUB / "index.html"} ({len(html_out)} bytes) + en/ ({len(en_out)} bytes) + og.png')
 
 
 if __name__ == '__main__':
