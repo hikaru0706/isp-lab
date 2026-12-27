@@ -224,6 +224,8 @@ th{background:var(--bg);font-weight:700}
 details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
 summary{font-weight:700;cursor:pointer}
 .note{font-size:13.5px;color:var(--sub)}
+/* スマホで横にはみ出さない */
+.lab-grid>*,.calc-grid>*{min-width:0}.mathbox,.katex-display{position:relative}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}@media(max-width:640px){table{display:block;overflow-x:auto}.ctrl{flex-wrap:wrap}.ctrl select,.ctrl input[type=range]{min-width:0}}
 </style>
 </head>
 <body>
